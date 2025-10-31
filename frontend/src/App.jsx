@@ -1,14 +1,13 @@
-import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
-import HomePage from './HomePage';
-import TournamentsPage from './TournamentsPage';
-import HowItWorksPage from './HowItWorksPage';
-import PlatformPage from './PlatformPage';
-import FAQPage from './FAQPage';
-import ContactPage from './ContactPage';
-import JoinPage from './JoinPage';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Hero from './components/Hero';
+import Tournaments from './components/Tournaments';
+import HowItWorks from './components/HowItWorks';
+import TradingEcosystem from './components/TradingEcosystem';
+import FAQ from './components/FAQ';
+import Contact from './components/Contact';
+import JoinCTA from './components/JoinCTA';
 import './App.css';
 
 function App() {
@@ -16,13 +15,13 @@ function App() {
     <div className="App">
       <Header />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/tournaments" element={<TournamentsPage />} />
-        <Route path="/how-it-works" element={<HowItWorksPage />} />
-        <Route path="/platform" element={<PlatformPage />} />
-        <Route path="/faq" element={<FAQPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/join" element={<JoinPage />} />
+        <Route path="/" element={<Hero />} />
+        <Route path="/tournaments" element={<Tournaments />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/platform" element={<TradingEcosystem />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/join" element={<JoinCTA />} />
       </Routes>
       <Footer />
     </div>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, TrendingUp, Trophy, DollarSign, ArrowRight } from 'lucide-react';
 import './HowItWorks.css';
@@ -47,7 +46,7 @@ const HowItWorks = () => {
         >
           <div className="section-badge">
             <Target className="badge-icon" />
-            <span>⚙️ How It Works – Simple & Rewarding</span>
+            <span>How It Works – Simple & Rewarding</span>
           </div>
 
           <h2 className="section-title">

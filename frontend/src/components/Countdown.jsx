@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Gift, Zap, Award } from 'lucide-react';
 import './Countdown.css';
@@ -133,23 +133,6 @@ const Countdown = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
-
-          <motion.div 
-            className="countdown-cta"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            viewport={{ once: true }}
-          >
-            {/* <motion.a 
-              href="#register" 
-              className="btn-primary cta-button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              👉 Pre-Register Now
-            </motion.a> */}
           </motion.div>
         </div>
       </div>

@@ -1,32 +1,37 @@
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #0a0a0a;
-  color: #ffffff;
-  overflow-x: hidden;
-  width: 100%;
-}
-
+/* VTA5 App Styles - Attractive dark green theme */
 .App {
   min-height: 100vh;
   width: 100%;
+  background: var(--bg);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 255, 102, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 200, 107, 0.05) 0%, transparent 50%);
+  position: relative;
+}
+
+.App::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  z-index: -2;
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 102, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 200, 107, 0.03) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Custom scrollbar */
@@ -35,16 +40,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: var(--muted);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #6366f1, #8b5cf6);
+  background: linear-gradient(45deg, var(--neon), var(--neon-2));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #4f46e5, #7c3aed);
+  background: var(--neon);
 }
 
 /* Smooth scrolling */
@@ -54,54 +59,75 @@ html {
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  background: linear-gradient(135deg, var(--neon) 0%, var(--neon-2) 50%, #00ff88 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Button styles */
+/* Enhanced VTA5 Button styles */
 .btn-primary {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, var(--neon) 0%, var(--neon-2) 100%);
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  color: white;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  color: var(--bg);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   display: inline-block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 255, 102, 0.2);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 255, 102, 0.4);
+  filter: brightness(1.1);
 }
 
 .btn-secondary {
-  background: transparent;
-  border: 2px solid #6366f1;
-  padding: 10px 22px;
-  border-radius: 8px;
-  color: #6366f1;
+  background: rgba(0, 255, 102, 0.05);
+  border: 2px solid var(--neon);
+  padding: 12px 26px;
+  border-radius: var(--radius);
+  color: var(--neon);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   display: inline-block;
+  position: relative;
+  backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-  background: #6366f1;
-  color: white;
+  background: var(--neon);
+  color: var(--bg);
   transform: translateY(-2px);
 }
 
 /* Container */
 .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -163,4 +189,95 @@ html {
   .section {
     padding: 60px 0;
   }
+}.btn-s
+econdary:hover {
+  background: var(--neon);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 255, 102, 0.3);
+}
+
+/* Enhanced gradient text with glow */
+.gradient-text {
+  background: linear-gradient(135deg, var(--neon) 0%, var(--neon-2) 50%, #00ff88 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.3));
+}
+
+/* Attractive card styles */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(0, 255, 102, 0.2);
+  border-radius: var(--radius);
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon), var(--neon-2), #00ff88);
+}
+
+.card:hover {
+  border-color: rgba(0, 255, 102, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 255, 102, 0.15);
+  transform: translateY(-5px);
+}
+
+/* Glowing elements */
+.glow {
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(0, 255, 102, 0.6);
+  }
+}
+
+/* Floating animation */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Attractive section spacing */
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 102, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 200, 107, 0.02) 0%, transparent 50%);
+  pointer-events: none;
 }

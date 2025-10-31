@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Mail, Phone, Send } from 'lucide-react';
 import './Contact.css';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, Trophy, Zap, ArrowRight } from 'lucide-react';
 import './JoinCTA.css';

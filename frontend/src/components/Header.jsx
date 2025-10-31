@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, TrendingUp } from 'lucide-react';
 import './Header.css';
@@ -39,7 +39,6 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
-            {/* <a href="#register" className="btn-secondary">Pre-Register</a> */}
             <Link to="/join" className="btn-primary">Start Trading</Link>
           </div>
 

@@ -5,14 +5,14 @@
   right: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(10, 10, 10, 0.8);
+  /* background: rgba(3, 18, 11, 0.8); */
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 102, 0.1);
   transition: all 0.3s ease;
 }
 
 .header.scrolled {
-  background: rgba(10, 10, 10, 0.95);
+  background: rgba(3, 18, 11, 0.95);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -37,7 +37,7 @@
 .logo-icon {
   width: 32px;
   height: 32px;
-  color: #6366f1;
+  color: var(--neon);
 }
 
 .logo-text {
@@ -52,7 +52,7 @@
 }
 
 .nav-link {
-  color: #ffffff;
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -60,7 +60,7 @@
 }
 
 .nav-link:hover {
-  color: #6366f1;
+  color: var(--neon);
 }
 
 .nav-link::after {
@@ -70,11 +70,19 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, var(--neon), var(--neon-2));
   transition: width 0.3s ease;
 }
 
 .nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--neon);
+}
+
+.nav-link.active::after {
   width: 100%;
 }
 
@@ -88,7 +96,7 @@
   display: none;
   background: none;
   border: none;
-  color: #ffffff;
+  color: var(--text);
   cursor: pointer;
   padding: 0.5rem;
 }
@@ -100,7 +108,7 @@
     top: 70px;
     left: 0;
     right: 0;
-    background: rgba(10, 10, 10, 0.98);
+    background: rgba(3, 18, 11, 0.98);
     backdrop-filter: blur(20px);
     flex-direction: column;
     padding: 2rem;
@@ -109,7 +117,7 @@
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    border-bottom: 1px solid rgba(0, 255, 102, 0.1);
   }
 
   .nav-open {

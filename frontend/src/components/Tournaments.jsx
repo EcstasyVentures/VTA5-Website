@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { DollarSign, Trophy, Users, Clock, CheckCircle, XCircle, ArrowRight } from 'lucide-react';
 import './Tournaments.css';
@@ -174,7 +174,7 @@ const Tournaments = () => {
                     <div className="detail-content">
                       <span className="detail-label">Entry Fee</span>
                       <span className="detail-value">
-                        {tournament.entryFee === 0 ? 'FREE' : `$${tournament.entryFee}`}
+                        {tournament.entryFee === 0 ? 'FREE' : `${tournament.entryFee}`}
                       </span>
                     </div>
                   </div>

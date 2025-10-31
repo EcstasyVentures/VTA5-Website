@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { TrendingUp, Globe, Mail, MessageCircle, ArrowUp } from 'lucide-react';
 import './Footer.css';
@@ -35,20 +35,20 @@ const Footer = () => {
               <div className="link-section">
                 <h4 className="link-title">Platform</h4>
                 <ul className="link-list">
-                  <li><a href="#tournaments">Tournaments</a></li>
-                  <li><a href="#how-it-works">How It Works</a></li>
-                  <li><a href="#ecosystem">Trading Ecosystem</a></li>
-                  <li><a href="#faq">FAQ</a></li>
+                  <li><Link to="/tournaments">Tournaments</Link></li>
+                  <li><Link to="/how-it-works">How It Works</Link></li>
+                  <li><Link to="/platform">Trading Platform</Link></li>
+                  <li><Link to="/faq">FAQ</Link></li>
                 </ul>
               </div>
 
               <div className="link-section">
                 <h4 className="link-title">Support</h4>
                 <ul className="link-list">
-                  <li><a href="#contact">Contact Us</a></li>
+                  <li><Link to="/contact">Contact Us</Link></li>
                   <li><a href="mailto:info@vta5.com">Email Support</a></li>
                   <li><a href="https://wa.me/971567092041" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-                  <li><a href="#faq">Help Center</a></li>
+                  <li><Link to="/faq">Help Center</Link></li>
                 </ul>
               </div>
 

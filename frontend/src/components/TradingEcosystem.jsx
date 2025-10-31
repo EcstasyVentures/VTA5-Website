@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Monitor, BarChart3, Trophy, Wallet, ArrowRight } from 'lucide-react';
 import './TradingEcosystem.css';
